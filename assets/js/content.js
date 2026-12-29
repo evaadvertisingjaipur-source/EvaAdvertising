@@ -74,7 +74,7 @@ window.EVA = {
     },
     {
       id: "led-signage",
-      title: "LED Signage",
+      title: "Steel Backlit LED Board",
       blurb: "Illuminated signs that keep your brand visible day and night.",
       detail:
         "Bright, energy-efficient LED signs in the shape, size and colour your brand needs — from slim letter signs to full illuminated boards.",
@@ -95,7 +95,7 @@ window.EVA = {
     },
     {
       id: "shop-branding",
-      title: "Shop Branding",
+      title: "LED Boards For Lobby",
       blurb: "A complete, consistent look for your shop front and interior.",
       detail:
         "Signage, glass graphics and in-store displays designed together, so your shop looks like one brand from the street to the counter.",
