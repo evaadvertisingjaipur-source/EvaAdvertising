@@ -1,0 +1,9 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
+
+# Client ki original photos (source files): PC par rehti hain, site ke saath publish nahi hoti
+_originals/

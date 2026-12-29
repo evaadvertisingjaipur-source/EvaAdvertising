@@ -1,0 +1,164 @@
+# DECISIONS — EVA Advertising website
+
+Har bada decision: kya kiya, kyun, kya alternatives the, aur result kya raha.
+
+---
+
+## 2026-12-28 — Pehla build
+
+### 1. Stack: plain HTML + CSS + JS, koi build step nahi
+
+- **Approach:** Ek `index.html`, ek stylesheet, do JS files (`content.js`, `main.js`). GSAP (ScrollTrigger + ScrollToPlugin) `assets/js/vendor/` me vendored hai.
+- **Kyun:** GitHub Pages par seedha deploy (push = live). Client ke account me koi Actions/Node setup nahi chahiye. Baad me photos badalna sirf file + ek line ka kaam hai.
+- **Alternatives:** Vite + React (build step aur Actions workflow lagta, is size ki site ke liye faayda nahi). GSAP ko CDN se load karna (CDN down ho to poora effect band, isliye vendored).
+- **Result:** Aman ne plan approve kiya. Page ka JS ~160 KB, CSS ~45 KB, fonts ~80 KB.
+
+### 2. "Enter the room" effect ka design
+
+- **Approach:** Stage `position: fixed` hai aur ek khaali spacer page ko scroll length deta hai. Scroll position ek number `u` me badalta hai (1 unit = ek screen height). Har room ka "hold" hota hai, phir "doorway transition": agla room beech me ek chhote glowing doorway se full screen tak badhta hai, aur purane room ka content camera ke paas se nikal jaata hai. Zoom exponential hai, isliye speed ek jaisi lagti hai. Scroll rukne par site agle rest point par snap ho jaati hai (direction ke hisaab se).
+- **Kyun:** Aman ko "scroll down ka effect na aae, enter the room ka effect aae" chahiye tha. Sirf `transform` aur `opacity` animate hote hain, to phone par bhi smooth rehta hai.
+- **Alternatives:** CSS scroll-driven animations (Safari/Firefox support abhi adhoora). Asli 3D `translateZ` perspective (text blur hota hai, bade layers bhaari). GSAP ka pin + timeline (corridor ki perspective math ke liye apna render function zyada saaf tha).
+- **Result:** Chrome me test kiya: wheel ka ek notch = agla room / agla product; nav links, direct links (`#products`), Home/End/PageUp keys sahi jagah rukte hain. 17 screen sizes (320×568 se 2560×1440) par content fit hota hai.
+- **Raaste me mile bugs (fix ho chuke):**
+  - Products se wapas jaane par product card doosre rooms ke upar dikhta tha (CSS `visibility` override). Ab card sirf visible room ke andar dikhta hai.
+  - Menu se "Work" par jaane par snapping kabhi-kabhi Contact tak dhakel deti thi (GSAP ka inertia projection). Ab snap apne function se hota hai aur menu jump ke dauran band rehta hai.
+
+### 3. Products = showroom corridor
+
+- **Approach:** 13 product cards depth me lage hain, baari-baari left/right. Scroll karne par har card door se paas aata hai aur side se nikal jaata hai.
+- **Kyun:** 13 items ek screen me fit nahi hote, aur room ke andar normal scroll effect tod deta. Corridor me zoom chalta rehta hai ("website zoom hoti rahe").
+- **Alternatives:** Grid + modal (static lagta), horizontal carousel (zoom ka feel toot ta).
+- **Result:** Card ki resting position heading aur counter ke beech ki jagah se calculate hoti hai, isliye chhoti screens par bhi nahi katta.
+
+### 4. Images: free-licence stock + CSS illustrations
+
+- **Approach:** 8 services aur 6 products ke liye Pexels ki photos (Pexels License: commercial use free, attribution zaroori nahi). Baaki 7 products (Inner Cutting, Lollipop, LED Fabric, Diamond, Mirror, Mandir, Stepney Cover) ke liye CSS se bane illustrations. Products room me chhota note: "Images are representative".
+- **Kyun:** Aman ne "internet se utha lo" kaha tha, lekin Google/IndiaMART se doosron ki product photos client ki commercial site par lagana copyright risk hai aur kisi aur ka kaam client ke naam se dikhata. Aman ne "Stock + illustrations" option chuna.
+- **Alternatives:** Openverse ki CC0 photos try ki — quality kharab thi (purane Flickr snapshots, doosre brands ke signs), isliye chhod di. Unsplash ka search endpoint bot-block tha.
+- **Result:** Sources ki list `assets/img/CREDITS.md` me hai. Client ki photos aane par `content.js` me path badalna hai aur `showRepresentativeNote: false` karna hai.
+
+### 5. Our Work me stock photos nahi
+
+- **Approach:** `work` list khaali hai to "Coming soon" frames aur "Ask for our latest work on WhatsApp" button dikhta hai.
+- **Kyun:** Stock photos ko "Our Work" bol kar dikhana jhootha portfolio hota.
+- **Result:** Gallery + lightbox (images aur videos) ka code ready hai; `content.js` me entries jodte hi chal padega.
+
+### 6. Enquiry form → WhatsApp
+
+- **Approach:** Form (naam, phone, kis cheez me interest, details) bharne par `wa.me/917300269191` par pehle se likha message khulta hai. Saath me Call aur Email buttons.
+- **Kyun:** GitHub Pages par backend nahi hota. Aman ne confirm kiya ki 7300269191 WhatsApp par hai.
+- **Alternatives:** Formspree jaisi third-party service (free limit, client ka data teesri party ke paas).
+
+### 7. Reduced motion aur fallback
+
+- **Approach:** Jis device par "reduce motion" on hai, ya screen ki height 500px se kam hai (landscape phone), ya JS/GSAP load na ho, wahan site normal vertical page ki tarah khulti hai. Reduced-motion wale visitor ko footer me effect on karne ka button milta hai.
+- **Kyun:** Zoom animation kuch logon ko chakkar/ulti jaisa mehsoos karwa sakti hai; ye standard accessibility practice hai.
+- **Dhyan rahe:** Windows me "Animation effects" off ho to demo me effect nahi dikhega. `?fly=1` se force kar sakte ho.
+
+### 8. Theme aur fonts
+
+- **Approach:** Dark neon (Aman ne chuna). Brand red `#ED3237` logo se liya. Har room ka apna neon accent (red, amber, cyan, pink, violet, red). Fonts: Montserrat (logo se milta hai), Tilt Neon (neon sign headings), Sacramento (script). Teeno self-hosted.
+- **Kyun:** LED/neon ka kaam dark background par sabse achha dikhta hai. Self-hosted fonts = koi bahari request nahi, tez load.
+
+### 9. SEO aur deploy
+
+- **Approach:** `CNAME` (evaadvertising.com), `.nojekyll`, canonical + Open Graph tags, 1200×630 preview image, LocalBusiness JSON-LD (address, phone, timings, services), `sitemap.xml`, `robots.txt`, `404.html`, favicons, web manifest.
+- **Dhyan rahe:** Services/products ke naam JS se render hote hain. Google JS chala leta hai, aur `<noscript>` + JSON-LD me bhi naam hain.
+
+---
+
+## 2026-12-28 — Client ke kaam ki photos lagayi
+
+Aman ne client ki 23 WhatsApp photos `assets/img/work/` me daali.
+
+### 10. Photos ko web ke liye taiyaar kiya, originals alag rakhi
+
+- **Approach:** Har photo ki web copy banayi: saaf naam, sign par crop (khaali andhera hataya), 1600px tak, WebP. Do tedhi photos 90° ghumayi. Originals `_originals/work/` me move ki aur `.gitignore` me daali.
+- **Kyun:** WhatsApp ke naam (spaces, brackets) URL me kharab lagte hain, aur originals ko publish karne ka koi faayda nahi (4.5 MB extra). Aman ne "alag folder me move" chuna.
+- **Alternatives:** Originals wahin chhodna (site ke saath publish hoti), ya delete karna (Aman ne nahi chuna).
+- **Result:** 21 web photos, total ~1.3 MB. Originals PC par safe hain.
+
+### 11. Kaunsi photo kahan lagi, kaunsi nahi
+
+- **Our Work gallery:** 21 photos. Room me pehli 6, "View all" par poori gallery grid, click par lightbox.
+- **Products me stock/illustration ki jagah:** 3D LED Boards, Neon Sign Board, Inner Cutting LED Board, Glow Sign Board, Lollipop LED Board, House Name Plates, Salon & Thai Spa Branding. Ye 7 ab list me sabse pehle hain.
+- **Services me stock ki jagah:** ACP Sign Boards, LED Signage, Shop Branding.
+- **Do photos nahi lagayi:**
+  - Name plate ki doosri (door se li hui) photo: wahi plate paas wali photo me behtar dikhti hai.
+  - glassesbyahana ki doosri photo: usme do log saaf pehchaan me aate hain; wahi sign bina logon ke pehli photo me hai.
+- **Do photos crop ki:**
+  - Building wali photo se phone ka watermark ("vivo ... ZEISS" + date) hataya.
+  - Workshop wall wali photo me Google ka "G" logo tha; sirf "चरण पादुका" neon rakha. Kisi aur company ka logo client ki site par product ki tarah dikhana theek nahi.
+- **Captions:** kaam ka type ("Backlit 3D letters"), customer ka naam nahi. Naam galat likhne ka risk nahi, aur customer ki marzi ke bina uska naam text me nahi aata (photo me sign par to dikhta hi hai).
+
+### 12. Photo ko kaatne ke bajaye poora dikhana ("smart fit")
+
+- **Approach:** Sign ki photos aksar bahut chaudi hoti hain. 4:3 card me "cover" karne par naam kat jaata. Ab agar photo apne box se kaafi chaudi ya lambi ho to poori dikhti hai aur khaali jagah me usi photo ka blur aata hai. `focus` diya ho to "cover", `fit` diya ho to wahi.
+- **Kyun:** "राजस्थान स्टेट ओपन स्कू" jaisa kata hua naam kharab lagta. Aur aage Aman nayi photo jode to use har baar crop tay nahi karna padega.
+- **Alternatives:** Har photo ke liye alag 4:3 crop (chaude signs me mumkin hi nahi), ya sirf "contain" kaali patti ke saath (sasta dikhta).
+
+### 13. Private naam wali photos
+
+- **Approach:** Ghar ki name plate (parivaar ke naam + makaan number) aur couple ke naam wala wedding neon draft me lagaye hain.
+- **Kyun:** Aman ne chuna: "abhi lagao, client confirm kare". Site abhi live nahi hai.
+- **Live karne se pehle:** client apne in do customers se OK le. Mana karein to `content.js` se wo entry hata do (name plate ke liye product me `image` ki jagah koi aur photo ya purani stock photo).
+
+---
+
+## 2026-12-28 — Tagline, Work ke pages, videos
+
+Aman ne 5 videos `assets/video/` me daali aur teen changes maange.
+
+### 14. Tagline "A Branding Hub"
+
+- **Approach:** Hero ki badi headline "Your brand, in lights." (jo maine likhi thi) ki jagah client ki tagline **"A Branding Hub"**. Social preview image bhi badli. Contact ki line "Let's put your brand in lights." ko "Let's build your brand." kiya, taaki purani line kahin na bache.
+- **Kyun:** Aman ne kaha tagline yahi hai (logo par bhi yahi likha hai).
+
+### 15. Work room me saari photos scroll par (pages)
+
+- **Approach:** 21 photos 6-6 ke pages me (6, 6, 6, 3). Work room ka "hold" lamba kiya; har page ek rest point hai. Transition baaki site jaisa: saamne wala page zoom hokar camera ke paas se nikalta hai (tiles ek-ek karke fade), agla page peeche se ubharta hai. Neeche counter + dots (dot par click se us page par). Photos page-by-page load hoti hain (ek saath 21 nahi).
+- **Kyun:** Aman ko chahiye tha ki scroll karne par 6 photos "beautiful transition" ke saath badlein aur sab dikhein. Pehle sirf 6 dikhti thi, baaki "View all" me thi.
+- **Alternatives:** Room ke andar normal scroll (zoom effect tod deta), ya auto-slideshow (visitor ke haath me control nahi rehta).
+- **Result:** Wheel ka ek notch = agla page; 4 photo pages, phir videos, phir Contact. 17 screen sizes par fit.
+
+### 16. Videos: carousel + modal player
+
+- **Approach:** Work room ka aakhri page = paanchon videos ke portrait cards (thumbnail + play). Desktop par paanchon ek line me, chhoti screen par swipe/arrows. Play par video lightbox modal me khulti aur chalti hai; band karne par ruk jaati hai. "View all" gallery me bhi videos hain.
+- **Web copies:** saaf naam, har video ka thumbnail (`poster-*.webp`), 15 MB wali video 576×1024 par dobara encode ki (5.8 MB). Baaki 4 pehle se chhoti thi, unhe bina quality khoye copy kiya. Total 15 MB. Originals `_originals/video/` me.
+- **Audio:** paanchon me tez audio hai (reel ka music lagta hai). Maine mute karne ki salah di thi (agar music kisi aur ka hai to commercial site par copyright risk). **Aman ne audio rakhna chuna.** Client dekh le ki music ka haq uske paas hai; warna `ffmpeg -i in.mp4 -c:v copy -an out.mp4` se audio hat jaata hai.
+- **Captions:** kaam ka type, customer ka naam nahi. Maine video dekh kar likhe hain, client badal sakta hai.
+
+---
+
+## 2026-12-29 — Do aur videos (trending1, trending2)
+
+### 17. LED video screen ki do videos carousel me jodi
+
+- **Approach:** `trending1.mp4` (raat, 3D LED video screen) aur `trending2.mp4` (dukaan ke upar LED screen) video carousel ke aakhir me jodi. Ab 7 videos hain; desktop par carousel arrows se scroll hota hai. Dono ke thumbnails banaye.
+- **Files jaisi thi waisi rakhi:** dono pehle se chhoti (2.9 MB, 1.7 MB) aur web-ready thi, aur naam Aman ne khud diye the. Isliye na rename, na re-encode, na move.
+- **Landscape video:** carousel ke cards portrait hain. `trending2` landscape hai, to uska card chaukor banta hai (site thumbnail dekh kar khud tay karti hai), taaki screen kate nahi.
+- **Lagane se pehle poocha:**
+  - Naam "trending" tha aur trending1 download ki hui reel jaisi lagi, isliye poocha ki ye client ka apna kaam hai ya nahi. **Aman: dono client ka apna kaam hai.** Kisi aur ki video "Our Work" me nahi lagti.
+  - trending2 ke aakhri ~4 second me ek aadmi ka chehra saaf dikhta hai. **Aman: poori video lagao.**
+- **Audio:** pehle wale decision ke mutabik rakha hai (point 16).
+
+### 18. Purani stock photos hatayi
+
+- **Approach:** 8 stock photos delete ki jo client ki asli photos lagne ke baad kahin use nahi ho rahi thi (5 products ki, 3 services ki; total 561 KB).
+- **Kyun:** Aman ne approve kiya. Bekaar files site ke saath publish hoti rehti.
+- **Delete se pehle check:** `content.js` me koi product/service unhe use nahi karta, aur HTML/CSS/JS me kahin reference nahi tha.
+- **Wapas chahiye ho to:** ye Pexels ki photos thi, dobara download ho sakti hain. Abhi bhi 6 stock photos use ho rahi hain (list `assets/img/CREDITS.md` me).
+
+---
+
+## Client se confirm karne wali cheezein (maine assume ki hain)
+
+1. **"Add On Stephanie Cover"** ko maine **"Ad on Stepney Cover"** (gaadi ke spare wheel cover par advertisement) samjha hai. Galat ho to `content.js` me naam/description badalna hai.
+2. **Monday ki timing** (11:00 AM – 7:00 PM) screenshot ki "Open now" wali line se li hai, kyunki list me Monday alag se nahi tha.
+3. **Saara English copy** (About paragraph, hero ke neeche ki line, har service/product ki description) maine likha hai. Headline ab client ki tagline "A Branding Hub" hai. Koi number, saal ya client ka naam nahi daala. Client ek baar padh kar approve kar de.
+4. **Map** address se pin dikhata hai. Client ki Google Business listing ka exact link mile to `content.js` ke `mapsLink` me daal dena.
+5. **Mandir board** illustration me "ॐ" aur "शुभ लाभ" likha hai; client chahe to badal sakta hai.
+6. **Photo → product ka match** maine photo dekh kar kiya hai (jaise ZENTRO board = Glow Sign Board, "HE | SHE | THEY" = Inner Cutting, glassesbyahana = Shop Branding). Client ek baar dekh le ki har product ke neeche sahi kaam ki photo hai.
+7. **Name plate aur wedding neon** ke customers se OK (upar point 13).
+8. **Videos ka music:** client ke paas use karne ka haq hai ya nahi (upar point 16).
+9. **trending2 me dikhne wala aadmi:** use website par dikhne se koi aitraaz na ho (upar point 17).
