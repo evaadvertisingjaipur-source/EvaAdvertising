@@ -171,6 +171,14 @@ Aman ne `assets/img/services/` me 5 images badli aur 2 nayi daali, aur `content.
 - **Mandir aur Stepney:** Aman ki do nayi images lagi, files ko saaf naam diye (`mandir-led-board.jpeg`, `stepney-cover.jpeg`). Ab kisi product me illustration nahi hai.
 - **Aman ne khud badla:** Work ke lagbhag saare captions. Wo `content.js` se aate hain, kuch toota nahi.
 
+### 21. Call numbers ka order: 73002 69191 pehle
+
+- **Kya hua:** Aman ne `index.html` me Contact card me 73002 69191 upar kiya, lekin site par nahi dikha. Wo HTML sirf bina-JavaScript wala fallback hai; asli order `content.js` ki `phones` list se aata hai.
+- **Approach:** `phones` list me 73002 69191 pehle kiya. Isse Contact card, Call popup aur enquiry form ki "Prefer to talk" line, teeno me wahi pehle aata hai. `index.html` ke fallbacks (hero / dock ka `tel:` link, noscript, meta description, Google wala JSON-LD) bhi usi order me kiye.
+- **Alternative:** sirf Contact section me order ulta karna (popup me 78914 43466 pehle rehta). Aman ne "har jagah pehle" chuna; ek hi list se sab jagah same order rehta hai.
+- **Yaad rakhne wali baat:** number ya unka order badalna ho to `content.js` me badlo, `index.html` me nahi.
+- **Result:** desktop (1366×768) aur phone (360×640) dono par Chrome me check kiya: card, popup aur enquiry line me 73002 69191 pehle, WhatsApp wahi number, koi error nahi.
+
 ---
 
 ## Client se confirm karne wali cheezein (maine assume ki hain)

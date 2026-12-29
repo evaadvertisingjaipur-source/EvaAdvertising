@@ -29,8 +29,8 @@ window.EVA = {
     // Ek se zyada number ho to "Call" button dabane par chhota popup khulta hai
     // jisme saare numbers hote hain. Ek hi number ho to seedha dial hota hai.
     phones: [
-      { number: "+917891443466", display: "78914 43466" },
       { number: "+917300269191", display: "73002 69191" },
+      { number: "+917891443466", display: "78914 43466" },
     ],
     whatsapp: "917300269191",        // WhatsApp ka number: country code ke saath, bina + ke
     email: "eva.advertisingjaipur@gmail.com",
