@@ -23,9 +23,16 @@ window.EVA = {
   business: {
     name: "EVA Advertising",
     tagline: "A Branding Hub",
-    phone: "+917300269191",          // tel: link ke liye
-    phoneDisplay: "73002 69191",     // screen par dikhne wala
-    whatsapp: "917300269191",        // country code ke saath, bina + ke
+    // Call ke numbers. Jitne chaho likho; pehla number sabse upar dikhta hai.
+    //   number  = tel: link ke liye (+91 ke saath)
+    //   display = screen par dikhne wala
+    // Ek se zyada number ho to "Call" button dabane par chhota popup khulta hai
+    // jisme saare numbers hote hain. Ek hi number ho to seedha dial hota hai.
+    phones: [
+      { number: "+917891443466", display: "78914 43466" },
+      { number: "+917300269191", display: "73002 69191" },
+    ],
+    whatsapp: "917300269191",        // WhatsApp ka number: country code ke saath, bina + ke
     email: "eva.advertisingjaipur@gmail.com",
     addressLines: ["10A, Sudarshanpura, Bais Godam", "Jaipur, Rajasthan 302006"],
     mapsLink:
@@ -36,12 +43,12 @@ window.EVA = {
     // Timings (India time). Index 0 = Sunday ... 6 = Saturday. null = closed.
     hours: [
       null,                 // Sunday
-      ["11:00", "19:00"],   // Monday
-      ["11:00", "19:00"],   // Tuesday
-      ["11:00", "19:00"],   // Wednesday
-      ["11:00", "19:00"],   // Thursday
-      ["14:30", "19:00"],   // Friday
-      ["11:00", "19:00"],   // Saturday
+      ["11:00", "21:00"],   // Monday
+      ["11:00", "21:00"],   // Tuesday
+      ["11:00", "21:00"],   // Wednesday
+      ["11:00", "21:00"],   // Thursday
+      ["14:30", "21:00"],   // Friday
+      ["11:00", "21:00"],   // Saturday
     ],
   },
 
@@ -82,8 +89,8 @@ window.EVA = {
       blurb: "Large-format prints for banners, backdrops and boards.",
       detail:
         "High-resolution flex and vinyl printing in the size you need — banners, backdrops, standees, shop boards and more.",
-      image: "assets/img/services/flex-printing.webp",
-      focus: "50% 35%",
+      image: "assets/img/services/flex-printing.jpeg",
+      focus: "50% 55%",
       icon: "print",
     },
     {
@@ -103,8 +110,8 @@ window.EVA = {
       blurb: "Turn cars, vans and autos into moving advertisements.",
       detail:
         "Vinyl graphics and wraps that carry your brand across the city — on a single car or a whole fleet.",
-      image: "assets/img/services/vehicle-branding.webp",
-      focus: "50% 50%",
+      image: "assets/img/services/vehicle-branding.jpeg",
+      focus: "50% 42%",
       icon: "van",
     },
     {
@@ -113,8 +120,8 @@ window.EVA = {
       blurb: "Large outdoor hoardings for high-visibility locations.",
       detail:
         "Big, bold outdoor hoardings that put your message where people are looking — printed, mounted and ready to be seen.",
-      image: "assets/img/services/hoardings.webp",
-      focus: "70% 50%",
+      image: "assets/img/services/hoardings.jpeg",
+      focus: "50% 50%",
       icon: "billboard",
     },
     {
@@ -123,8 +130,8 @@ window.EVA = {
       blurb: "Painted and printed graphics for indoor and outdoor walls.",
       detail:
         "Turn a blank wall into brand space — wall paintings, printed wall graphics and wraps for shops, offices and outdoor walls.",
-      image: "assets/img/services/wall-branding.webp",
-      focus: "60% 50%",
+      image: "assets/img/services/wall-branding.jpeg",
+      focus: "40% 38%",
       icon: "wall",
     },
     {
@@ -133,8 +140,8 @@ window.EVA = {
       blurb: "Stalls, backdrops, standees and signage for your big day.",
       detail:
         "Everything your stall or event needs to stand out — backdrops, standees, banners, stage and stall branding.",
-      image: "assets/img/services/exhibition-event-branding.webp",
-      focus: "45% 55%",
+      image: "assets/img/services/exhibition-event-branding.jpeg",
+      focus: "50% 52%",
       icon: "stage",
     },
   ],
@@ -147,8 +154,8 @@ window.EVA = {
     // ---- client ke asli kaam ki photos ----
     {
       id: "3d-led-board",
-      title: "3D LED Boards",
-      blurb: "Raised 3D letters with built-in LED lighting for a bold, premium shop front.",
+      title: "3D Mirror LED Letters",
+      blurb: "Mirror-finish 3D letters with LED back-lighting for a bold, premium front.",
       image: "assets/img/work/backlit-3d-letters-building.webp",
       fit: "contain",
       hue: "#ffb347",
@@ -163,16 +170,16 @@ window.EVA = {
     },
     {
       id: "inner-cutting-led-board",
-      title: "Inner Cutting LED Board",
-      blurb: "Letters precision-cut into the panel and lit from within for a sharp, clean glow.",
+      title: "CNC Cutting LED Board",
+      blurb: "Letters CNC-cut into the panel and lit from within for a sharp, clean glow.",
       image: "assets/img/work/inner-cutting-led-board.webp",
       fit: "contain",
       hue: "#ffd27a",
     },
     {
       id: "glow-sign-board",
-      title: "Glow Sign Board",
-      blurb: "Backlit sign boards that stay bright and readable after dark.",
+      title: "3D+2D LED Board",
+      blurb: "Raised 3D letters and flat 2D graphics together on one LED-lit board.",
       image: "assets/img/work/glow-sign-board.webp",
       fit: "contain",
       hue: "#9fe8ff",
@@ -195,40 +202,45 @@ window.EVA = {
     },
     {
       id: "salon-spa-branding",
-      title: "Salon & Thai Spa Branding",
-      blurb: "Signage and interior branding made for salons, spas and wellness studios.",
+      title: "Signage For Reception",
+      blurb: "Logo signs for the reception wall that greet every visitor with your brand.",
       image: "assets/img/work/backlit-salon-sign.webp",
       focus: "52% 50%",
       hue: "#ff6fb5",
     },
 
-    // ---- in ki asli photo abhi nahi aayi: illustration / stock photo ----
+    {
+      id: "led-screen",
+      title: "LED Screen",
+      blurb: "Full-colour LED video screens that play moving ads, day and night.",
+      image: "assets/img/work/poster-trending2.webp",   // client ki apni video ka frame
+      focus: "42% 50%",
+      hue: "#7df9ff",
+    },
+
+    // ---- in ki asli photo abhi nahi aayi: representative photo / illustration ----
     {
       id: "led-fabric-board",
       title: "LED Fabric Board",
       blurb: "Fabric-face light boxes with smooth, even lighting and rich colour.",
-      art: "fabric",
+      image: "assets/img/services/led-fabric-board.jpeg",   // representative photo
+      focus: "50% 45%",
       hue: "#c58bff",
     },
     {
-      id: "diamond-led-board",
-      title: "Diamond LED Board",
-      blurb: "Sparkling diamond-finish LED lettering that stands out in any market.",
-      art: "diamond",
-      hue: "#8fd3ff",
-    },
-    {
-      id: "mirror-led-board",
-      title: "Mirror LED Board",
-      blurb: "Mirror-finish boards with LED lighting for a sleek, modern look.",
-      art: "mirror",
-      hue: "#7df9ff",
+      id: "led-logo-projector",
+      title: "LED Logo Projector",
+      blurb: "Projects your logo onto a floor or wall in sharp, bright light.",
+      image: "assets/img/services/led-logo-projector.jpeg",   // representative photo
+      fit: "contain",
+      hue: "#ff7ad9",
     },
     {
       id: "led-board-for-mandir",
       title: "LED Board for Mandir",
-      blurb: "Illuminated boards designed for temples and home mandirs.",
-      art: "mandir",
+      blurb: "Illuminated boards designed for temples and home mandirs.",      
+      image: "assets/img/services/mandir-led-board.jpeg",
+      fit: "contain",
       hue: "#ff9d2e",
     },
     {
@@ -243,7 +255,8 @@ window.EVA = {
       id: "stepney-cover-ads",
       title: "Ad on Stepney Cover",
       blurb: "Printed spare-wheel covers that carry your brand wherever the vehicle goes.",
-      art: "stepney",
+      image: "assets/img/services/stepney-cover.jpeg",   // representative photo
+      focus: "50% 50%",
       hue: "#ff5a5f",
     },
   ],
@@ -273,38 +286,38 @@ window.EVA = {
   work: [
     { type: "image", src: "assets/img/work/backlit-3d-letters-building.webp", title: "Backlit 3D letters" },
     { type: "image", src: "assets/img/work/neon-sign-script.webp", title: "Custom neon sign", focus: "40% 40%" },
-    { type: "image", src: "assets/img/work/backlit-3d-letters-hindi.webp", title: "Backlit Hindi letters" },
+    { type: "image", src: "assets/img/work/backlit-3d-letters-hindi.webp", title: "Backlit Steel Letter Board" },
     { type: "image", src: "assets/img/work/lollipop-sign-board.webp", title: "Lollipop sign board", focus: "50% 42%" },
     { type: "image", src: "assets/img/work/3d-led-letters-reception.webp", title: "3D LED letters, reception" },
     { type: "image", src: "assets/img/work/neon-sign-beauty-salon.webp", title: "Neon sign, beauty salon" },
-    { type: "image", src: "assets/img/work/gold-backlit-letters.webp", title: "Gold-finish backlit letters" },
-    { type: "image", src: "assets/img/work/led-acrylic-sign.webp", title: "LED acrylic sign" },
-    { type: "image", src: "assets/img/work/glow-sign-board.webp", title: "Glow sign board" },
+    { type: "image", src: "assets/img/work/gold-backlit-letters.webp", title: "Steel With 8MM Acrylic Letters" },
+    { type: "image", src: "assets/img/work/led-acrylic-sign.webp", title: "LED Cutout Box" },
+    { type: "image", src: "assets/img/work/glow-sign-board.webp", title: "3D + CNC Cut LED Board" },
     { type: "image", src: "assets/img/work/acp-sign-board-hotel.webp", title: "ACP sign board, hotel" },
-    { type: "image", src: "assets/img/work/acp-led-letter-board.webp", title: "ACP board, glowing letters" },
-    { type: "image", src: "assets/img/work/backlit-salon-sign.webp", title: "Backlit salon sign" },
-    { type: "image", src: "assets/img/work/led-house-name-plate.webp", title: "LED house name plate" },
-    { type: "image", src: "assets/img/work/round-led-logo-sign.webp", title: "Round LED logo sign" },
+    { type: "image", src: "assets/img/work/acp-led-letter-board.webp", title: "Light + Nonlit Letters Board" },
+    { type: "image", src: "assets/img/work/backlit-salon-sign.webp", title: "Embossed LED Board" },
+    { type: "image", src: "assets/img/work/led-house-name-plate.webp", title: "Steel LED Name Plate For House" },
+    { type: "image", src: "assets/img/work/round-led-logo-sign.webp", title: "MS LED LOGO For Rooftop" },
     { type: "image", src: "assets/img/work/neon-sign-wedding.webp", title: "Wedding neon sign" },
     { type: "image", src: "assets/img/work/neon-sign-hindi.webp", title: "Neon sign in Hindi" },
-    { type: "image", src: "assets/img/work/led-arch-sign-cafe.webp", title: "LED arch sign, café" },
-    { type: "image", src: "assets/img/work/backlit-menu-board.webp", title: "Backlit menu board" },
+    { type: "image", src: "assets/img/work/led-arch-sign-cafe.webp", title: "Oval Shape LED Board" },
+    { type: "image", src: "assets/img/work/backlit-menu-board.webp", title: "Clipon Board" },
     { type: "image", src: "assets/img/work/illuminated-display-cubes.webp", title: "Illuminated display cubes" },
-    { type: "image", src: "assets/img/work/led-frame-board.webp", title: "LED frame board" },
-    { type: "image", src: "assets/img/work/inner-cutting-led-board.webp", title: "Inner cutting LED board" },
+    { type: "image", src: "assets/img/work/led-frame-board.webp", title: "Acrylic CNC Cut LED Box" },
+    { type: "image", src: "assets/img/work/inner-cutting-led-board.webp", title: "CNC Cut 2D LED Board" },
 
     // ---- videos ----
     {
       type: "video", src: "assets/video/backlit-3d-letters-making.mp4",
-      poster: "assets/img/work/poster-backlit-3d-letters-making.webp", title: "Backlit 3D letters in the making"
+      poster: "assets/img/work/poster-backlit-3d-letters-making.webp", title: "Steel Backlit LED Board"
     },
     {
       type: "video", src: "assets/video/trending1.mp4",
-      poster: "assets/img/work/poster-trending1.webp", title: "3D LED video screen, night view"
+      poster: "assets/img/work/poster-trending1.webp", title: "P4/P5 LED Screen"
     },
     {
       type: "video", src: "assets/video/led-sign-board.mp4",
-      poster: "assets/img/work/poster-led-sign-board.webp", title: "LED sign board with 3D letters"
+      poster: "assets/img/work/poster-led-sign-board.webp", title: "Aluminium Letters LED Board"
     },
     {
       type: "video", src: "assets/video/3d-letter-board.mp4",
@@ -316,11 +329,11 @@ window.EVA = {
     },
     {
       type: "video", src: "assets/video/led-display-board.mp4",
-      poster: "assets/img/work/poster-led-display-board.webp", title: "LED product display board"
+      poster: "assets/img/work/poster-led-display-board.webp", title: "UV Printed LED Board"
     },
     {
       type: "video", src: "assets/video/trending2.mp4",
-      poster: "assets/img/work/poster-trending2.webp", title: "LED video screen on a shop front"
+      poster: "assets/img/work/poster-trending2.webp", title: "P4/P5 LED Screen For Outdoor"
     },
   ],
 };

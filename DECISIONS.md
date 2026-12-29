@@ -149,12 +149,34 @@ Aman ne 5 videos `assets/video/` me daali aur teen changes maange.
 - **Delete se pehle check:** `content.js` me koi product/service unhe use nahi karta, aur HTML/CSS/JS me kahin reference nahi tha.
 - **Wapas chahiye ho to:** ye Pexels ki photos thi, dobara download ho sakti hain. Abhi bhi 6 stock photos use ho rahi hain (list `assets/img/CREDITS.md` me).
 
+### 19. Aman ki nayi service images aur product ke naye naam
+
+Aman ne `assets/img/services/` me 5 images badli aur 2 nayi daali, aur `content.js` / `index.html` me khud kuch naam badle.
+
+- **Images kyun nahi dikh rahi thi:** nayi files `.jpeg` thi (`flex-printing.jpeg`), jabki `content.js` purane `.webp` naam dhoondh raha tha. Paths `.jpeg` kiye. **Yaad rakhne wali baat:** photo badalte waqt extension bhi same hona chahiye, warna `content.js` me path badalna padta hai.
+- **Do nayi images:** "LED FABRIC BOARD" → LED Fabric Board product. "DIAMOND BOARD (LED LOGO PROJECTOR)" me logo projector tha, to Aman ke kehne par product ka naam **Diamond LED Board → LED Logo Projector** kiya aur description nayi likhi. Dono files ko saaf naam diye (`led-fabric-board.jpeg`, `led-logo-projector.jpeg`).
+- **Aman ne jo naam badle the** (3D Mirror LED Letters, CNC Cutting LED Board, 3D+2D LED Board, Signage For Reception, LED Screen): unki descriptions naye naam ke hisaab se likhi. "LED Screen" me mirror illustration ki jagah client ki apni video (dukaan wali LED screen) ka frame lagaya.
+- **About:** "ACP Clapping" (typo) Outdoor & Events se hataya, kyunki "ACP Cladding" Signage me pehle se hai.
+- **Chhota phone:** About ki Signage line lambi hone se 320×568 par 3px bahar ja rahi thi; us size ke liye spacing kasi.
+- **Risk jo bataya:** 7 nayi images me se kuch internet / doosri company ki lagti hain (Fabric Board wali par "ESPRINT TABELA" likha hai, printer wali me film ka poster hai). Aman ke kehne par lagayi hain. Source `assets/img/CREDITS.md` me "not recorded" likha hai.
+
+### 20. Do call numbers, closing 9 PM, aakhri do illustrations hati
+
+- **Call ke do numbers:** 78914 43466 (naya) aur 73002 69191. WhatsApp purane number (73002 69191) par hi hai. Aman ne yahi kaha.
+  - **Approach:** `content.js` me `phones` list. Contact section ke Call card me dono numbers tap-to-call. Jahan ek hi "Call" button hai (hero, neeche wali bar, desktop ka floating button), wahan tap par chhota popup khulta hai jisme dono numbers aur "Open now · closes 9:00 PM" dikhta hai.
+  - **Kyun popup:** ek button do number dial nahi kar sakta, aur kaunsa "main" hai ye tay nahi tha. Aman ne popup chuna.
+  - **Alternative:** button seedha ek number lagaye aur dono sirf Contact me dikhein (ek tap kam, lekin ek number chhup jaata).
+  - Ek hi number rakhoge to popup nahi aayega, button seedha dial karega.
+- **Closing time 9:00 PM:** sab khule dino par (Mon–Thu aur Sat 11:00 AM – 9:00 PM, Fri 2:30 PM – 9:00 PM, Sun closed). `content.js`, page ka fallback text aur Google wala data (JSON-LD) teeno me badla.
+- **Mandir aur Stepney:** Aman ki do nayi images lagi, files ko saaf naam diye (`mandir-led-board.jpeg`, `stepney-cover.jpeg`). Ab kisi product me illustration nahi hai.
+- **Aman ne khud badla:** Work ke lagbhag saare captions. Wo `content.js` se aate hain, kuch toota nahi.
+
 ---
 
 ## Client se confirm karne wali cheezein (maine assume ki hain)
 
 1. **"Add On Stephanie Cover"** ko maine **"Ad on Stepney Cover"** (gaadi ke spare wheel cover par advertisement) samjha hai. Galat ho to `content.js` me naam/description badalna hai.
-2. **Monday ki timing** (11:00 AM – 7:00 PM) screenshot ki "Open now" wali line se li hai, kyunki list me Monday alag se nahi tha.
+2. **Timing:** Monday ka khulne ka time (11:00 AM) Google ke screenshot se liya tha; closing time ab Aman ke kehne par 9:00 PM hai. Google Business Profile par bhi 9:00 PM kar dena, warna wahan 7:00 PM dikhega.
 3. **Saara English copy** (About paragraph, hero ke neeche ki line, har service/product ki description) maine likha hai. Headline ab client ki tagline "A Branding Hub" hai. Koi number, saal ya client ka naam nahi daala. Client ek baar padh kar approve kar de.
 4. **Map** address se pin dikhata hai. Client ki Google Business listing ka exact link mile to `content.js` ke `mapsLink` me daal dena.
 5. **Mandir board** illustration me "ॐ" aur "शुभ लाभ" likha hai; client chahe to badal sakta hai.
@@ -162,3 +184,4 @@ Aman ne 5 videos `assets/video/` me daali aur teen changes maange.
 7. **Name plate aur wedding neon** ke customers se OK (upar point 13).
 8. **Videos ka music:** client ke paas use karne ka haq hai ya nahi (upar point 16).
 9. **trending2 me dikhne wala aadmi:** use website par dikhne se koi aitraaz na ho (upar point 17).
+10. **7 representative images ka source:** kahan se aayi aur commercial use ki ijazat hai ya nahi (upar point 19). Client ki apni photos mil jaayein to sabse achha.

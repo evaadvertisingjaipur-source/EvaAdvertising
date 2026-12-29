@@ -276,7 +276,7 @@
       return '<div class="' + cls + '"><dt>' + label + '</dt><dd>' + val + '</dd></div>';
     }).join('');
 
-    var el = $('#hoursStatus'), t = H[today];
+    var el = $('#hoursStatus'), callHours = $('#callHours'), t = H[today];
     if (t && now >= mins(t[0]) && now < mins(t[1])) {
       el.className = 'hours__status is-open';
       el.innerHTML = 'Open now <span>· closes ' + fmt(t[1]) + '</span>';
@@ -292,6 +292,7 @@
       el.className = 'hours__status is-closed';
       el.innerHTML = 'Closed now' + (when ? ' <span>· opens ' + when + '</span>' : '');
     }
+    if (callHours) callHours.textContent = el.textContent;   // same line in the call popup
   })();
 
   /* ------------------------------------------------------------------------
@@ -312,7 +313,29 @@
   }
   function closeDialog(dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
 
-  [enq, detail, lightbox].forEach(function (dlg) {
+  var callSheet = $('#callSheet');
+
+  // Phone numbers: every "Call" control is filled from content.js
+  var phones = (B.phones && B.phones.length ? B.phones : (B.phone ? [{ number: B.phone, display: B.phoneDisplay || B.phone }] : []));
+  (function calls() {
+    if (!phones.length) return;
+    var links = phones.map(function (p) { return '<a href="tel:' + esc(p.number) + '">' + esc(p.display) + '</a>'; });
+    var nums = $('#callNums'), enqCall = $('#enqCall'), list = $('#callList');
+    if (nums) nums.innerHTML = links.join('');
+    if (enqCall) enqCall.innerHTML = links.join(' or ');
+    if (list) {
+      list.innerHTML = phones.map(function (p) {
+        return '<a class="call-item" href="tel:' + esc(p.number) + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>' +
+          '<b>' + esc(p.display) + '</b><span>Tap to call</span></a>';
+      }).join('');
+      list.addEventListener('click', function (e) { if (e.target.closest('a')) closeDialog(callSheet); });
+    }
+    // without the popup (one number, or no JS) a call button dials the first number
+    $$('[data-call]').forEach(function (a) { a.href = 'tel:' + phones[0].number; });
+  })();
+
+  [enq, detail, lightbox, callSheet].forEach(function (dlg) {
     // click on the backdrop closes
     dlg.addEventListener('click', function (e) {
       if (e.target !== dlg) return;
@@ -422,13 +445,18 @@
   };
 
   doc.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-enquire],[data-close],[data-service],[data-work],[data-gallery],a[href^="#"]') : null;
+    var t = e.target.closest ? e.target.closest('[data-enquire],[data-close],[data-service],[data-work],[data-gallery],[data-call],a[href^="#"]') : null;
     if (!t) return;
     if (t.hasAttribute('data-close')) { closeDialog(t.closest('dialog')); return; }
     if (t.hasAttribute('data-enquire')) { e.preventDefault(); openEnquiry(t.getAttribute('data-enquire')); return; }
     if (t.hasAttribute('data-service')) { openService(t.getAttribute('data-service')); return; }
     if (t.hasAttribute('data-work')) { showWork(+t.getAttribute('data-work')); return; }
     if (t.hasAttribute('data-gallery')) { openGallery(); return; }
+    if (t.hasAttribute('data-call')) {
+      // several numbers: let the visitor pick; one number: the link dials it directly
+      if (phones.length > 1) { e.preventDefault(); openDialog(callSheet); }
+      return;
+    }
     var id = t.getAttribute('href').slice(1);
     if (id && doc.getElementById(id)) {
       e.preventDefault();

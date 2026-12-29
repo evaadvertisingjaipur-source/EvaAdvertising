@@ -18,7 +18,7 @@ Saara text, images aur videos [assets/js/content.js](assets/js/content.js) se aa
 
 | Kaam | Kya karna hai |
 | --- | --- |
-| Phone, WhatsApp, email, address, timings | `business` block edit karo |
+| Call ke numbers, WhatsApp, email, address, timings | `business` block edit karo. `phones` me jitne chaho numbers likho: ek se zyada hon to "Call" button par popup khulta hai, ek ho to seedha dial hota hai. `whatsapp` alag se hai. |
 | Service ka text / photo | `services` list me us item ko edit karo |
 | Product ka text / photo | `products` list me us item ko edit karo |
 | Naya product jodna | `products` list me ek naya `{ ... }` block copy-paste karo |
