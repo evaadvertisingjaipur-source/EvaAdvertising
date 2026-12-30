@@ -211,6 +211,28 @@ Aman ne client ke 6 asli Google reviews diye (Sarjeet, Hemant Jattav, Mohammed S
 - **Arrows:** desktop par cards ke upar the aur side wale card ke akshar dhak rahe the; unhe neeche dots ke dono taraf rakha.
 - **Result (Chrome, puppeteer):** 5 screen sizes par har card beech me aur fit, lamba review 320×568 par bhi poora dikhta hai (kata nahi); wheel se Work → 6 reviews → Contact aur wapas; arrows, dots, side card, phone swipe chale. 17 sizes ka fit check "ok", menu jumps theek (Contact ab 20.02 par), Work room ka test theek, koi console error nahi. Asli phone, Safari, Firefox par test nahi hua.
 
+### 24. On-page SEO (isi ek page par)
+
+Aman ne on-page SEO maanga. Audit me mila: description 227 akshar (Google ~155 dikhata hai), poore page par "Jaipur" sirf 4 baar, 15 images bina alt text, services ka description page ke text me tha hi nahi (sirf popup khulne par banta tha), aur poori site ek URL par.
+
+- **Scope ka faisla:** Aman ne "isi page ka SEO" chuna. **Alternative:** har service ka alag page (jaise `/led-signage-jaipur/`); "LED signage in Jaipur" jaisi search ke liye wo zyada asardaar hai, lekin kaam aur naya text zyada. Abhi nahi kiya; aage kar sakte hain.
+- **Service area:** Aman ne "poora Rajasthan" bataya. Text aur Google ke data me "Jaipur" aur "Rajasthan" likha; koi aur sheher andaze se nahi joda.
+- **Kya badla:**
+  - Description 152 akshar ki, search wale shabdon ke saath ("Sign board maker in Jaipur ..."). Title waisa hi (63 akshar, theek tha).
+  - Hero ki line aur About ka pehla vakya: "sign board maker", "Jaipur", "across Rajasthan" jode. Baaki look wahi.
+  - Har service ki `detail` ab tile ke andar text ke roop me bhi hai (screen par nahi dikhti, popup me wahi text dikhta hai), taaki Google padh sake. Shabd 678 se 872 hue.
+  - 15 images par alt text (8 service tiles, 7 video posters). Alt me sirf cheez ka naam hai; "by EVA Advertising" nahi likha, kyunki kuch service photos representative hain.
+  - Google ka business data (JSON-LD): `WebSite` joda (search me site ka naam), service area Jaipur + Rajasthan, map link, aur services ke saath 13 products ki list. Products ko bhi "Service" type diya, kyunki "Product" type par Google daam / rating maangta hai jo hamare paas nahi.
+  - `main.js` ab phone, timings aur services / products ki list `content.js` se us data me bhar deta hai. **Kyun:** Aman naam aur numbers `content.js` me badalte hain; pehle Google wala data haath se alag badalna padta tha aur purana reh jaata (services ke do naam purane hi the).
+  - `robots` meta (badi image preview ki ijazat), `geo.region` / `geo.placename`, `lang="en-IN"`, social image ka alt, khaali heading bhari, `sitemap.xml` ki date.
+  - Do services ke naam Aman ne badle the ("Steel Backlit LED Board", "LED Boards For Lobby") par description purani thi; naye naam ke hisaab se likhi (pehle products me bhi yahi tay hua tha).
+- **Jo jaan-boojh kar nahi kiya:**
+  - Reviews ka star-rating markup: Google apni hi site par lage reviews ke stars nahi dikhata aur ise niyam ke khilaaf maanta hai.
+  - Map ke exact coordinates, Instagram / Facebook / Google Business ke links: mere paas nahi hain, andaze se nahi daale.
+  - Chhupa hua keyword text ya shabd thoosna.
+- **Result (Chrome, puppeteer):** description 152 akshar, bina alt wali images 15 se 0, business data sahi parse hota hai (2 phone, timings, 8 services, 13 products, Jaipur + Rajasthan), service popup pehle jaisa chalta hai; 17 screen sizes ka fit check "ok", menu jumps theek, koi console error nahi. Google ke apne Rich Results Test me check nahi kiya (wo push ke baad live URL par hota hai).
+- **Yaad rahe:** on-page SEO se ranking ki guarantee nahi hoti. Local search me sabse zyada asar Google Business Profile, reviews aur Search Console ka hota hai; wo kaam client ke Google account se honge (README me list hai).
+
 ---
 
 ## Client se confirm karne wali cheezein (maine assume ki hain)
@@ -226,3 +248,5 @@ Aman ne client ke 6 asli Google reviews diye (Sarjeet, Hemant Jattav, Mohammed S
 9. **trending2 me dikhne wala aadmi:** use website par dikhne se koi aitraaz na ho (upar point 17).
 10. **7 representative images ka source:** kahan se aayi aur commercial use ki ijazat hai ya nahi (upar point 19). Client ki apni photos mil jaayein to sabse achha.
 11. **Customer reviews:** 6 Google reviews lage hain (upar point 23). Client confirm kare ki chhe ke chhe 5 star ke hain aur naam / shabd Google par jaise hain waise hi hain. Lambe, detail wale reviews chahiye to client apne customers se Google par likhwaye; website par unke shabd badhane nahi hain.
+12. **SEO ke liye client se chahiye:** Google Business Profile ka link, Instagram / Facebook ke links (hon to), aur Google Maps par dukaan ka exact pin. Milte hi Google ke business data me jod denge. Service area "poora Rajasthan" Aman ne bataya hai; client confirm kar de.
+13. **Do services ki nayi description** ("Steel Backlit LED Board", "LED Boards For Lobby") maine naye naam ke hisaab se likhi hai (upar point 24). Client padh kar approve kar de.

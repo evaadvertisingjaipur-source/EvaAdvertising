@@ -116,10 +116,14 @@
 
   var svcGrid = $('#svcGrid');
   svcGrid.innerHTML = D.services.map(function (s, i) {
-    return '<button class="svc reveal" type="button" style="--i:' + (i + 1) + '" data-service="' + esc(s.id) + '">' +
-      (s.image ? imgTag(s.image, s.focus) : '') +
+    // The full description opens in a popup. It is also in the tile as text (not shown),
+    // so that search engines can read what each service is.
+    return '<button class="svc reveal" type="button" style="--i:' + (i + 1) + '" data-service="' + esc(s.id) + '"' +
+      ' aria-label="' + esc(s.title + (s.blurb ? '. ' + s.blurb : '')) + '">' +
+      (s.image ? imgTag(s.image, s.focus, s.title) : '') +
       '<span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICONS[s.icon] || ICONS.panel) + '</svg></span>' +
       '<span class="svc__name">' + esc(s.title) + '</span>' +
+      '<span class="sr">' + esc(s.detail || s.blurb || '') + '</span>' +
       '<span class="svc__more" aria-hidden="true">→</span></button>';
   }).join('');
 
@@ -166,7 +170,7 @@
   // Portrait card for the video carousel; opens the player in the lightbox
   function videoCard(w, i) {
     var thumb = w.poster
-      ? imgTag(w.poster, w.focus || '50% 50%', '', '', false, 'data-paged')
+      ? imgTag(w.poster, w.focus || '50% 50%', (w.title || 'Project') + ' (video)', '', false, 'data-paged')
       : '<video muted playsinline preload="metadata" src="' + esc(w.src) + '#t=0.5"></video>';
     return '<button class="vcard" type="button" data-work="' + i + '" aria-label="' + esc('Play video: ' + (w.title || 'Project video')) + '">' +
       thumb + '<span class="vcard__play" aria-hidden="true"></span>' +
@@ -418,6 +422,45 @@
     $$('[data-call]').forEach(function (a) { a.href = 'tel:' + phones[0].number; });
   })();
 
+  /* Business data for search engines (the JSON-LD block in index.html): refresh the
+     phone numbers, timings and the services / products list from content.js, so a
+     change made there is never out of step with what Google is told. */
+  (function syncSchema() {
+    var tag = $('script[type="application/ld+json"]');
+    if (!tag) return;
+    try {
+      var data = JSON.parse(tag.textContent);
+      var biz = (data['@graph'] || [data]).filter(function (n) { return n['@type'] === 'LocalBusiness'; })[0];
+      if (!biz) return;
+      if (phones.length) biz.telephone = phones.map(function (p) { return p.number; });
+      var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var groups = {}, order = [];
+      (B.hours || []).forEach(function (h, d) {
+        if (!h) return;
+        var k = h.join('-');
+        if (!groups[k]) { groups[k] = []; order.push(k); }
+        groups[k].push(DAYS[d]);
+      });
+      if (order.length) {
+        biz.openingHoursSpecification = order.map(function (k) {
+          var t = k.split('-');
+          return { '@type': 'OpeningHoursSpecification', dayOfWeek: groups[k], opens: t[0], closes: t[1] };
+        });
+      }
+      var offers = function (list) {
+        return list.map(function (x) { return { '@type': 'Offer', itemOffered: { '@type': 'Service', name: x.title } }; });
+      };
+      biz.hasOfferCatalog = {
+        '@type': 'OfferCatalog', name: 'Signage and branding',
+        itemListElement: [
+          { '@type': 'OfferCatalog', name: 'Services', itemListElement: offers(D.services) },
+          { '@type': 'OfferCatalog', name: 'Products', itemListElement: offers(D.products) }
+        ]
+      };
+      tag.textContent = JSON.stringify(data);
+    } catch (err) { /* keep the static version from index.html */ }
+  })();
+
   [enq, detail, lightbox, callSheet].forEach(function (dlg) {
     // click on the backdrop closes
     dlg.addEventListener('click', function (e) {
@@ -456,7 +499,7 @@
     openDialog(detail);
     // set the photo after the dialog is open, so the smart fit can measure its box
     $('#detailMedia').innerHTML = s.image
-      ? '<img src="' + esc(s.image) + '" alt="" data-fit="' + esc(s.fit || 'auto') + '">' : '';
+      ? '<img src="' + esc(s.image) + '" alt="' + esc(s.title) + '" data-fit="' + esc(s.fit || 'auto') + '">' : '';
   }
   $('#detailCta').addEventListener('click', function () { closeDialog(detail); openEnquiry(detailTopic); });
 

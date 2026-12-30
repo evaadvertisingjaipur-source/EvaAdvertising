@@ -75,9 +75,9 @@ window.EVA = {
     {
       id: "led-signage",
       title: "Steel Backlit LED Board",
-      blurb: "Illuminated signs that keep your brand visible day and night.",
+      blurb: "Steel letters with LED back-lighting that keep your name visible day and night.",
       detail:
-        "Bright, energy-efficient LED signs in the shape, size and colour your brand needs — from slim letter signs to full illuminated boards.",
+        "Stainless-steel letters with LEDs fitted behind them, so each letter stands out against a soft halo of light. A premium sign for shop fronts, offices and showrooms in Jaipur and across Rajasthan.",
       image: "assets/img/work/backlit-3d-letters-hindi.webp",   // client ka kaam
       focus: "45% 35%",
       fit: "contain",
@@ -96,9 +96,9 @@ window.EVA = {
     {
       id: "shop-branding",
       title: "LED Boards For Lobby",
-      blurb: "A complete, consistent look for your shop front and interior.",
+      blurb: "Illuminated logo and name boards for lobbies and reception walls.",
       detail:
-        "Signage, glass graphics and in-store displays designed together, so your shop looks like one brand from the street to the counter.",
+        "LED-lit logo signs and name boards made for indoor spaces: office lobbies, reception walls, showrooms and clinics. Sized and finished to suit the wall they go on.",
       image: "assets/img/work/3d-led-letters-reception.webp",   // client ka kaam
       focus: "50% 55%",
       fit: "contain",
@@ -119,7 +119,7 @@ window.EVA = {
       title: "Hoardings",
       blurb: "Large outdoor hoardings for high-visibility locations.",
       detail:
-        "Big, bold outdoor hoardings that put your message where people are looking — printed, mounted and ready to be seen.",
+        "Big, bold outdoor hoardings that put your message where people are looking — printed, mounted and ready to be seen, in Jaipur and across Rajasthan.",
       image: "assets/img/services/hoardings.jpeg",
       focus: "50% 50%",
       icon: "billboard",

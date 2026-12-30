@@ -74,6 +74,22 @@ Jab **saare** products aur services me client ki asli photos lag jaayein, tab `c
 - Saare reviews hata doge to section aur menu ka "Reviews" link apne aap chhup jaate hain.
 - Sirf design check karne ke liye kisi entry me `sample: true` likh sakte ho: wo live par nahi dikhti, sirf `?reviews=1` wale link par ("Sample" tag ke saath).
 
+### SEO (Google me dikhna)
+
+Page par ye sab laga hua hai: title, ~150 akshar ki description, canonical, social preview, har image par alt text, `sitemap.xml`, `robots.txt`, aur Google ke liye business data (naam, pata, phone, timings, service area "Jaipur + Rajasthan", services aur products ki list).
+
+- **Phone, timings, services ya products badle?** Sirf `content.js` badlo. `main.js` Google wale business data me ye cheezein apne aap update kar deta hai.
+- **Service ka text:** har service ki `detail` line popup me dikhti hai aur Google ke padhne ke liye page me bhi rehti hai. Isme saaf likho ki service kya hai; shabd thoosna nahi hai.
+- **Title / description** badalni ho to `index.html` ke `<head>` me (`<title>` aur `meta name="description"`). Description 155 akshar ke andar rakho.
+- **Naya page ya bada badlav** ho to `sitemap.xml` me `lastmod` ki date badal do.
+
+Code ke bahar ke kaam (ye ranking par sabse zyada asar daalte hain, aur client ke Google account se hi honge):
+
+1. **Google Search Console** me `evaadvertising.com` add karke `https://evaadvertising.com/sitemap.xml` submit karo.
+2. **Google Business Profile** me website link `https://evaadvertising.com` daalo, timings 9:00 PM karo, aur naam / pata / phone bilkul website jaisa rakho.
+3. GitHub → Settings → Pages me **Enforce HTTPS** tick karo.
+4. Khush customers se **Google par review** likhwate raho.
+
 ## GitHub Pages par deploy (client ke account se)
 
 1. Client ke GitHub account me naya **public** repository banao (free plan par Pages ke liye public zaroori hai), jaise `evaadvertising`.
@@ -106,8 +122,7 @@ Uske baad har `git push` par site apne aap update ho jaati hai.
 
 ### Deploy ke baad
 
-- Google Search Console me `evaadvertising.com` add karke `https://evaadvertising.com/sitemap.xml` submit karo.
-- Google Business Profile me website link `https://evaadvertising.com` daal do.
+Upar "SEO (Google me dikhna)" wale 4 kaam kar do (Search Console, Google Business Profile, Enforce HTTPS, reviews).
 
 ## Folder structure
 
