@@ -112,6 +112,7 @@
       <a href="#services">Services</a>
       <a href="#products">Products</a>
       <a href="#work">Work</a>
+      <a href="#reviews" hidden>Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="btn btn--primary nav__cta" type="button" data-enquire>Get a Quote</button>
@@ -128,6 +129,7 @@
       <a href="#services">Services</a>
       <a href="#products">Products</a>
       <a href="#work">Our Work</a>
+      <a href="#reviews" hidden>Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <p class="menu__foot">EVA Advertising · A Branding Hub · Jaipur</p>
@@ -242,7 +244,32 @@
       </div>
     </section>
 
-    <!-- 5 · CONTACT -->
+    <!-- 5 · REVIEWS
+         Built from content.js (reviews: [...]). Stays hidden, and out of the menu,
+         until content.js has at least one real review. Preview the layout with ?reviews=1 -->
+    <section class="room room--reviews" id="reviews" data-label="Reviews" style="--accent-rgb:74,255,170" hidden>
+      <div class="room__bg" aria-hidden="true"></div>
+      <div class="room__content">
+        <div class="wrap reviews">
+          <header class="room__head">
+            <span class="room__no" aria-hidden="true">05</span>
+            <h2 class="room__title">Testimonials</h2>
+            <p class="room__sub reveal" style="--i:0" id="revSub">What our clients say</p>
+          </header>
+          <div class="rev-view reveal" style="--i:1">
+            <div class="rev-track" id="revTrack"></div>
+          </div>
+          <div class="work__pager rev__pager" id="revPager" hidden>
+            <button class="rev__nav" type="button" id="revPrev" aria-label="Previous review">‹</button>
+            <span class="work__range" id="revRange" aria-live="polite"></span>
+            <span class="work__dots" id="revDots"></span>
+            <button class="rev__nav" type="button" id="revNext" aria-label="Next review">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · CONTACT (the room numbers on screen are set by main.js) -->
     <section class="room room--contact" id="contact" data-label="Contact" style="--accent-rgb:237,50,55">
       <div class="room__bg" aria-hidden="true"></div>
       <div class="room__content">

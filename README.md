@@ -57,6 +57,23 @@ work: [
 
 Jab **saare** products aur services me client ki asli photos lag jaayein, tab `content.js` me `showRepresentativeNote: false` kar do. Isse Products room ka "Some images are representative" note hat jaayega.
 
+### Reviews / testimonials
+
+"Our work" ke baad **Testimonials** section hai. Isme client ke 6 asli Google reviews lage hain; wo `content.js` ke `reviews: []` se aate hain.
+
+- **Naya review jodna** (Google Business ya WhatsApp se, customer ke apne shabd):
+
+  ```js
+  { name: "Customer ka naam", role: "Google review", rating: 5,
+    text: "Customer ne jo likha, wahi." },
+  ```
+
+  `rating` = customer ne jitne star diye. `role` naam ke neeche ki chhoti line hai (optional).
+- **Chhota review** (ek line) card par bade akshar me aata hai, lamba review normal size me. ~250 characters se lamba review phone par "…" se kat jaata hai.
+- **Shabd mat badhana:** reviews me tareef jodna ya unhe lamba karna nahi hai. Ye asli logon ke naam se hain aur asli review Google par sabko dikhta hai; nakli / badhaye hue reviews visitors ko gumraah karte hain aur client ke liye kanooni jokhim hain. Lambe reviews chahiye to client apne customers se Google par likhwaye.
+- Saare reviews hata doge to section aur menu ka "Reviews" link apne aap chhup jaate hain.
+- Sirf design check karne ke liye kisi entry me `sample: true` likh sakte ho: wo live par nahi dikhti, sirf `?reviews=1` wale link par ("Sample" tag ke saath).
+
 ## GitHub Pages par deploy (client ke account se)
 
 1. Client ke GitHub account me naya **public** repository banao (free plan par Pages ke liye public zaroori hai), jaise `evaadvertising`.

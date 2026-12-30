@@ -179,6 +179,38 @@ Aman ne `assets/img/services/` me 5 images badli aur 2 nayi daali, aur `content.
 - **Yaad rakhne wali baat:** number ya unka order badalna ho to `content.js` me badlo, `index.html` me nahi.
 - **Result:** desktop (1366×768) aur phone (360×640) dono par Chrome me check kiya: card, popup aur enquiry line me 73002 69191 pehle, WhatsApp wahi number, koi error nahi.
 
+### 22. Testimonials section (Reviews room), abhi live par band
+
+Aman ne testimonials section maanga, "Indian aur Muslim naam" wale customers ke saath, aur cards scroll par chalne wale.
+
+- **Content ka faisla:** bane-banaye naam aur reviews **nahi** likhe. Site live hai (evaadvertising.com), aur nakli customer reviews visitors ko gumraah karte hain; India me ye misleading advertisement / unfair trade practice maana ja sakta hai, jokhim client par aata hai. Aman ne chuna: **abhi sample cards, live par chhupa**.
+  - `content.js` me `reviews: []`. Jin entries par `sample: true` hai wo sirf `?reviews=1` wale preview link par dikhti hain, aur un par "Sample" ka tag aata hai.
+  - Jab tak ek bhi asli review (bina `sample`) nahi hai, poora room aur menu ka "Reviews" link page se hata diye jaate hain. Asli review daalte hi dono apne aap aa jaate hain; koi alag switch nahi.
+  - **Alternative:** asli reviews turant lagana (Aman ke paas abhi nahi the), ya ek `showReviews` switch (hataya, kyunki usse sample cards galti se live ho sakte the).
+- **Layout ka faisla:** Aman ne "ek line me sideways slide" chuna. Cards ek horizontal line me; scroll down karne par line left khisakti hai, beech wala card bada aur chamakta hai, aas-paas ke chhote aur halke. Har scroll step = ek card, phir Contact.
+  - **Alternative:** Work jaisa "3 cards ka poora set badle" (zoom + fade). Sideways slide chuna kyunki phone par ek baar me ek card saaf padha jaata hai aur cards ki ginti screen size par nirbhar nahi karti.
+  - Dots, desktop ke arrows, side wale card par click aur phone par sideways swipe, sab usi card par le jaate hain.
+  - Bina 3D mode (reduced motion / chhoti screen) me wahi line ungli se sideways scroll hoti hai.
+- **Jagah:** "Our work" ke baad, "Contact" se pehle. Menu me "Reviews", heading "Testimonials", hara neon rang. Room ke number (01, 02 …) ab `main.js` lagata hai, isliye Reviews hone par Contact 06 ho jaata hai, warna 05.
+- **Result (Chrome, puppeteer):**
+  - Bina `?reviews=1`: room aur link page par nahi, timeline pehle jaisi (16.26 units), menu jumps pehle jaise, koi error nahi.
+  - `?reviews=1`: 5 screen sizes (320×568 se 1920×1080) par card beech me, har card safe area me fit; wheel se card 1→6→Contact aur wapas; arrows, dots, side card click, phone swipe sab chale; Contact par koi review card nahi dikhta.
+  - 17 screen sizes ka fit check dono haalat me "ok". Static mode me page par horizontal overflow 0.
+  - Asli phone, Safari ya Firefox par test nahi hua.
+
+### 23. Asli Google reviews lage, Testimonials section live
+
+Aman ne client ke 6 asli Google reviews diye (Sarjeet, Hemant Jattav, Mohammed Shahid, Faheem Qureshi, Nazim Siddiqui, Eesar Ahmed) aur kaha ki unhe "bada / zyada tareef wala" bana do.
+
+- **Shabd nahi badhaye.** Reviews asli logon ke naam se hain; unke naam par wo likhna jo unhone nahi kaha, nakli review hi hota, aur asli review Google par saamne dikhta hai. Aman ko ye bataya, unhone "chhote reviews bade akshar me" chuna.
+  - Sirf bade/chhote akshar theek kiye: "VERY GOOD SERVICE" → "Very good service", "Led" → "LED", naam "sarjeet" → "Sarjeet", "NAzim" → "Nazim". Koi shabd joda ya hataya nahi.
+  - **Alternative:** sab reviews ek hi size me (chhote reviews wale cards khaali lagte).
+- **Design:** 60 characters tak ka review bade, bold akshar me card ke beech me aata hai (poster jaisa); 130 tak thoda bada; usse lamba normal size me. Size text ki lambai se apne aap tay hota hai.
+- **Stars:** Aman ne bataya ki chhe ke chhe ne 5 star diye (paste me stars nahi the). Naam ke neeche "Google review" likha hai.
+- **Sample entries hata di.** Asli reviews hone se section aur menu ka "Reviews" link ab bina `?reviews=1` ke dikhte hain. Timeline 16.26 se 20.02 units ho gayi (6 cards).
+- **Arrows:** desktop par cards ke upar the aur side wale card ke akshar dhak rahe the; unhe neeche dots ke dono taraf rakha.
+- **Result (Chrome, puppeteer):** 5 screen sizes par har card beech me aur fit, lamba review 320×568 par bhi poora dikhta hai (kata nahi); wheel se Work → 6 reviews → Contact aur wapas; arrows, dots, side card, phone swipe chale. 17 sizes ka fit check "ok", menu jumps theek (Contact ab 20.02 par), Work room ka test theek, koi console error nahi. Asli phone, Safari, Firefox par test nahi hua.
+
 ---
 
 ## Client se confirm karne wali cheezein (maine assume ki hain)
@@ -193,3 +225,4 @@ Aman ne `assets/img/services/` me 5 images badli aur 2 nayi daali, aur `content.
 8. **Videos ka music:** client ke paas use karne ka haq hai ya nahi (upar point 16).
 9. **trending2 me dikhne wala aadmi:** use website par dikhne se koi aitraaz na ho (upar point 17).
 10. **7 representative images ka source:** kahan se aayi aur commercial use ki ijazat hai ya nahi (upar point 19). Client ki apni photos mil jaayein to sabse achha.
+11. **Customer reviews:** 6 Google reviews lage hain (upar point 23). Client confirm kare ki chhe ke chhe 5 star ke hain aur naam / shabd Google par jaise hain waise hi hain. Lambe, detail wale reviews chahiye to client apne customers se Google par likhwaye; website par unke shabd badhane nahi hain.

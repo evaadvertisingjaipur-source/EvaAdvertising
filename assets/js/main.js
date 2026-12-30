@@ -235,6 +235,89 @@
     updateVcar();
   }
 
+  /* Reviews room: one row of cards that slides sideways (driven by the page scroll
+     in fly mode, a swipeable row otherwise). Entries marked  sample: true  are
+     layout placeholders: they are only shown with ?reviews=1, and the whole room
+     stays off the page until content.js holds at least one real review. */
+  var REV_PREVIEW = /[?&]reviews=1(&|$)/.test(location.search);
+  var reviews = (D.reviews || []).filter(function (r) { return r && r.text && (REV_PREVIEW || !r.sample); });
+  var NR = reviews.length;
+  var revTrack = $('#revTrack'), revView = revTrack && revTrack.parentNode;
+  var revCards = [], revDots = [], revCur = -1;
+  var revGo = function () {};          // go to card i; set per mode below
+
+  function setRev(cur) {
+    if (cur === revCur) return;
+    revCur = cur;
+    revCards.forEach(function (c, i) { c.classList.toggle('is-current', i === cur); });
+    $('#revRange').textContent = (cur + 1) + ' of ' + NR;
+    revDots.forEach(function (b, i) {
+      b.classList.toggle('is-current', i === cur);
+      if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    $('#revPrev').disabled = cur <= 0;
+    $('#revNext').disabled = cur >= NR - 1;
+  }
+
+  (function buildReviews() {
+    var room = $('#reviews'), links = $$('a[href="#reviews"]');
+    if (!room || !NR) {
+      if (room) room.parentNode.removeChild(room);
+      links.forEach(function (a) { a.parentNode.removeChild(a); });
+      NR = 0;
+      return;
+    }
+    room.hidden = false;
+    links.forEach(function (a) { a.hidden = false; });
+
+    revTrack.innerHTML = reviews.map(function (r, i) {
+      var n = clamp(Math.round(+r.rating || 0), 0, 5), stars = '', s;
+      for (s = 1; s <= 5; s++) stars += s <= n ? '★' : '<i>★</i>';
+      var name = String(r.name || 'Customer').trim();
+      // a one-line review is set large (like a pull quote) so its card does not look empty
+      var len = String(r.text).length;
+      var size = len <= 60 ? ' rcard--short' : len <= 130 ? ' rcard--mid' : '';
+      return '<article class="rcard' + size + (r.sample ? ' rcard--sample' : '') + '" data-rev="' + i + '">' +
+        (n ? '<div class="rcard__stars" role="img" aria-label="Rated ' + n + ' out of 5">' + stars + '</div>' : '') +
+        '<blockquote class="rcard__text"><p>' + esc(r.text) + '</p></blockquote>' +
+        '<footer class="rcard__who"><span class="rcard__av" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span>' +
+        '<span class="rcard__id"><b>' + esc(name) + '</b>' + (r.role ? '<small>' + esc(r.role) + '</small>' : '') + '</span>' +
+        (r.sample ? '<span class="rcard__tag">Sample</span>' : '') + '</footer></article>';
+    }).join('');
+    revCards = $$('.rcard', revTrack);
+
+    if (NR > 1) {
+      $('#revPager').hidden = false;
+      $('#revDots').innerHTML = reviews.map(function (_, i) {
+        return '<button type="button" data-rev="' + i + '" aria-label="Review ' + (i + 1) + ' of ' + NR + '"></button>';
+      }).join('');
+      revDots = $$('button', $('#revDots'));
+      if (FLY) $('#revSub').textContent = 'Keep scrolling to read more';
+    }
+
+    // a dot, a side card or an arrow brings that review to the centre
+    room.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-rev], .rev__nav');
+      if (!t) return;
+      var i = t.hasAttribute('data-rev') ? +t.getAttribute('data-rev') : revCur + (t.id === 'revPrev' ? -1 : 1);
+      i = clamp(i, 0, NR - 1);
+      if (i !== revCur) revGo(i);
+    });
+
+    if (!FLY) {
+      // normal page: the row is a native sideways scroller
+      var step = function () { return NR > 1 ? revCards[1].offsetLeft - revCards[0].offsetLeft : 1; };
+      revGo = function (i) { revTrack.scrollTo({ left: i * step(), behavior: REDUCE ? 'auto' : 'smooth' }); };
+      revTrack.addEventListener('scroll', function () {
+        setRev(clamp(Math.round(revTrack.scrollLeft / step()), 0, NR - 1));
+      }, { passive: true });
+    }
+    setRev(0);
+  })();
+
+  // Room numbers (01, 02 ...) follow the rooms that are actually on the page
+  $$('.room .room__no').forEach(function (el, i) { el.textContent = pad2(i + 1); });
+
   // About room: slow neon ticker of everything on offer
   var ticker = $('#ticker');
   if (ticker) {
@@ -549,7 +632,8 @@
      in the centre to full screen, and the current room's content flies past.
      The Products room has a long hold in which the camera walks a corridor of
      product cards. The Work room has a long hold too: it steps through pages of
-     six photos, then the video carousel.
+     six photos, then the video carousel. In the Reviews room (when it is on the
+     page) the scroll slides a row of cards sideways, one card per step.
      ======================================================================== */
   var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
   gsap.registerPlugin(ScrollTrigger);
@@ -560,6 +644,7 @@
   var HOLD = 0.36;             // scroll length a room rests at full size
   var GAP = 0.6;               // scroll length between two product cards
   var WGAP = 0.6;              // scroll length between two pages of the Work room
+  var RGAP = 0.5;              // scroll length between two cards of the Reviews room
   var DOOR_START = 0.03;       // doorway scale when it first appears
   var CARD_RATIO = Math.log(3.3);   // each card further away is 3.3x smaller
   var EXIT_ZOOM = Math.log(6.5);    // how far the old room's content flies
@@ -582,7 +667,7 @@
   (function layout() {
     var u = 0, last = roomEls.length - 1;
     roomEls.forEach(function (el, i) {
-      var isProducts = el.id === 'products', isWork = el.id === 'work';
+      var isProducts = el.id === 'products', isWork = el.id === 'work', isReviews = el.id === 'reviews';
       var r = {
         el: el, id: el.id, index: i,
         content: $('.room__content', el),
@@ -594,7 +679,7 @@
         state: ''
       };
       r.enterStart = u - T;
-      u += isProducts ? HOLD + (NP - 1) * GAP : isWork ? HOLD + (WP - 1) * WGAP : HOLD;
+      u += isProducts ? HOLD + (NP - 1) * GAP : isWork ? HOLD + (WP - 1) * WGAP : isReviews ? HOLD + (NR - 1) * RGAP : HOLD;
       r.holdEnd = u;
       if (i < last) u += T;
       // where this room "rests"
@@ -603,6 +688,8 @@
         for (var j = 0; j < NP; j++) snaps.push(r.holdStart + HOLD / 2 + j * GAP);
       } else if (isWork) {
         for (var k = 0; k < WP; k++) snaps.push(r.holdStart + HOLD / 2 + k * WGAP);
+      } else if (isReviews) {
+        for (var m = 0; m < NR; m++) snaps.push(r.holdStart + HOLD / 2 + m * RGAP);
       } else {
         snaps.push(r.snap);
       }
@@ -613,7 +700,27 @@
   })();
   var productsRoom = roomById.products;
   var workRoom = roomById.work;
+  var revRoom = roomById.reviews;          // undefined while there are no reviews to show
   var lastRoom = rooms.length - 1;
+
+  // --- Reviews room: dots / arrows / side cards / a sideways swipe move the scroll ---
+  var revW = 0, revCardW = 0, revStep = 0;
+  if (revRoom) {
+    revGo = function (i) { jump(revRoom.holdStart + HOLD / 2 + i * RGAP, false); };
+    var revTouch = null;
+    revView.addEventListener('touchstart', function (e) {
+      revTouch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    revView.addEventListener('touchend', function (e) {
+      if (!revTouch) return;
+      var dx = e.changedTouches[0].clientX - revTouch.x, dy = e.changedTouches[0].clientY - revTouch.y;
+      revTouch = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        var i = clamp(revCur + (dx < 0 ? 1 : -1), 0, NR - 1);
+        if (i !== revCur) revGo(i);
+      }
+    }, { passive: true });
+  }
 
   // --- Work room pager: "Photos 7–12 of 21" + one dot per page ---
   var workRange = $('#workRange'), workDotsEl = $('#workDots'), workDots = [];
@@ -668,6 +775,13 @@
     productsRoom.el.style.setProperty('--vpy', vp + '%');
     productsRoom.rays.forEach(function (l) { l.setAttribute('y2', vp); });
     updateVcar();
+
+    // Reviews row geometry (computed sizes: exact, and they ignore the transforms)
+    if (revRoom) {
+      revW = revView.clientWidth;
+      revCardW = parseFloat(getComputedStyle(revCards[0]).width) || revCards[0].offsetWidth;
+      revStep = revCardW + (parseFloat(getComputedStyle(revTrack).columnGap) || 0);
+    }
   }
 
   // --- drawing ---
@@ -769,6 +883,24 @@
     }
   }
 
+  // Reviews room: the row slides sideways so that the card for this scroll position
+  // sits in the centre; cards on either side are smaller and dimmer.
+  function drawReviews(u) {
+    var rp = clamp((u - (revRoom.holdStart + HOLD / 2)) / RGAP, 0, NR - 1);
+    var c = rp - 0.5 * Math.sin(2 * Math.PI * rp) / (2 * Math.PI);   // linger on each card
+    revTrack.style.transform = 'translate3d(' + (revW / 2 - revCardW / 2 - c * revStep).toFixed(1) + 'px,0,0)';
+    for (var i = 0; i < NR; i++) {
+      var d = Math.abs(i - c), near = 1 - smooth(0, 1, d);
+      var s = 0.86 + 0.14 * near;
+      // a smaller side card keeps its inner edge, so it still peeks in on a phone
+      var hug = (i < c ? 1 : -1) * (1 - s) * revCardW / 2;
+      var st = revCards[i].style;
+      st.transform = 'translate3d(' + hug.toFixed(1) + 'px,0,0) scale(' + s.toFixed(4) + ')';
+      st.opacity = (0.2 + 0.2 * (1 - smooth(1, 2, d)) + 0.6 * near).toFixed(3);
+    }
+    setRev(Math.round(rp));
+  }
+
   function draw(u) {
     var doorOn = false, flashOp = 0, flashAccent = '', cur = 0;
 
@@ -819,6 +951,7 @@
 
     if (productsRoom.state !== 'before' && productsRoom.state !== 'after') drawCorridor(u);
     if (workRoom.state !== 'before' && workRoom.state !== 'after') drawWork(u);
+    if (revRoom && revRoom.state !== 'before' && revRoom.state !== 'after') drawReviews(u);
 
     progress.style.transform = 'scaleX(' + clamp(u / total, 0, 1).toFixed(4) + ')';
     hint.classList.toggle('is-gone', u > 0.08);

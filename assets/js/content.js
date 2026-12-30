@@ -336,4 +336,38 @@ window.EVA = {
       poster: "assets/img/work/poster-trending2.webp", title: "P4/P5 LED Screen For Outdoor"
     },
   ],
+
+  /* ----------------------------------------------------------------------
+     REVIEWS / TESTIMONIALS
+     Cards ek line me hote hain aur scroll karne par sideways khisakte hain.
+     Section "Our work" ke baad aur "Contact" se pehle aata hai.
+
+     Ye customers ke ASLI Google reviews hain. Shabd wahi hain jo customer ne
+     likhe (sirf bade/chhote akshar theek kiye hain). Inhe badhana ya inme
+     tareef jodna nahi hai: asli review Google par sabko dikhta hai.
+
+     NAYA REVIEW JODNA (Google Business ya WhatsApp se, customer ke apne shabd):
+       { name: "Customer ka naam", role: "Google review", rating: 5,
+         text: "Customer ne jo likha, wahi." },
+     - rating: customer ne jitne star diye (1 se 5). Na likho to stars nahi dikhte.
+     - role: naam ke neeche ki chhoti line (jaise "Google review" ya dukaan /
+       area). Optional hai.
+     - Chhota review (ek line) card par bade akshar me aata hai, lamba review
+       normal size me. ~250 characters se lamba phone par "..." se kat jaata hai.
+     - Saare reviews hata doge to poora section aur menu ka "Reviews" link
+       apne aap chhup jaayenge.
+     - Sirf design check karne ke liye kisi entry me  sample: true  likh sakte
+       ho: wo live site par nahi dikhti, sirf  ?reviews=1  wale link par.
+     ---------------------------------------------------------------------- */
+  reviews: [
+    {
+      name: "Sarjeet", role: "Google review", rating: 5,
+      text: "I had a great experience with this team. Their products, especially the custom boards, are the best quality available. The staff is incredibly professional, dedicated, and truly perfect at what they do."
+    },
+    { name: "Hemant Jattav", role: "Google review", rating: 5, text: "Good service on time" },
+    { name: "Mohammed Shahid", role: "Google review", rating: 5, text: "Very good service" },
+    { name: "Faheem Qureshi", role: "Google review", rating: 5, text: "Excellent service in LED board & branding" },
+    { name: "Nazim Siddiqui", role: "Google review", rating: 5, text: "Neon board & sunboard in finishing" },
+    { name: "Eesar Ahmed", role: "Google review", rating: 5, text: "Finishing in LED board" },
+  ],
 };
