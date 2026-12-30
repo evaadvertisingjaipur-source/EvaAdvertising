@@ -35,10 +35,20 @@ window.EVA = {
     whatsapp: "917300269191",        // WhatsApp ka number: country code ke saath, bina + ke
     email: "eva.advertisingjaipur@gmail.com",
     addressLines: ["10A, Sudarshanpura, Bais Godam", "Jaipur, Rajasthan 302006"],
-    mapsLink:
-      "https://www.google.com/maps/search/?api=1&query=EVA+Advertising%2C+10A+Sudarshanpura%2C+Bais+Godam%2C+Jaipur+302006",
-    mapsEmbed:
-      "https://www.google.com/maps?q=10A%2C+Sudarshanpura%2C+Bais+Godam%2C+Jaipur%2C+Rajasthan+302006&z=16&output=embed",
+    // Google Maps par business ki apni listing. Ye link listing ki ID se bana hai,
+    // isliye Google par business ka naam badalne se nahi tootta.
+    mapsLink: "https://www.google.com/maps?cid=15487058343497796928",
+    // Dukaan ka exact pin (Google Maps se). Contact section ka map isi par khulta hai.
+    geo: { lat: 26.8946846, lng: 75.7923341 },
+    mapsEmbed: "https://www.google.com/maps?q=26.8946846,75.7923341&z=17&output=embed",
+
+    // Social profiles. Google ko bataye jaate hain ki ye isi business ke hain.
+    // Jo abhi nahi hai use "" hi rehne do; ban jaaye to yahan link daal dena.
+    // Facebook ka link Page ki ID se bana hai, isliye Page ka naam badalne se nahi tootta.
+    social: {
+      instagram: "https://www.instagram.com/eva__advertising/",
+      facebook: "https://www.facebook.com/profile.php?id=61590215854949",
+    },
 
     // Timings (India time). Index 0 = Sunday ... 6 = Saturday. null = closed.
     hours: [

@@ -80,6 +80,7 @@ Page par ye sab laga hua hai: title, ~150 akshar ki description, canonical, soci
 
 - **Phone, timings, services ya products badle?** Sirf `content.js` badlo. `main.js` Google wale business data me ye cheezein apne aap update kar deta hai.
 - **Service ka text:** har service ki `detail` line popup me dikhti hai aur Google ke padhne ke liye page me bhi rehti hai. Isme saaf likho ki service kya hai; shabd thoosna nahi hai.
+- **Social links aur map:** `content.js` ke `business` me `social` (Instagram, Facebook), `mapsLink` (Google listing) aur `geo` (exact pin) hain. Facebook page ban jaaye to `facebook: ""` me link daal do; Google ko apne aap bata diya jaata hai.
 - **Title / description** badalni ho to `index.html` ke `<head>` me (`<title>` aur `meta name="description"`). Description 155 akshar ke andar rakho.
 - **Naya page ya bada badlav** ho to `sitemap.xml` me `lastmod` ki date badal do.
 

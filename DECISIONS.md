@@ -233,6 +233,18 @@ Aman ne on-page SEO maanga. Audit me mila: description 227 akshar (Google ~155 d
 - **Result (Chrome, puppeteer):** description 152 akshar, bina alt wali images 15 se 0, business data sahi parse hota hai (2 phone, timings, 8 services, 13 products, Jaipur + Rajasthan), service popup pehle jaisa chalta hai; 17 screen sizes ka fit check "ok", menu jumps theek, koi console error nahi. Google ke apne Rich Results Test me check nahi kiya (wo push ke baad live URL par hota hai).
 - **Yaad rahe:** on-page SEO se ranking ki guarantee nahi hoti. Local search me sabse zyada asar Google Business Profile, reviews aur Search Console ka hota hai; wo kaam client ke Google account se honge (README me list hai).
 
+### 25. Instagram, Google listing aur exact map pin
+
+Aman ne Instagram (`eva__advertising`), Google Business ka share link aur Google Maps ka exact pin diya. Facebook abhi nahi hai.
+
+- **Google listing ka link:** Aman ke Maps URL me business ka naam ("LED Boards Jaipur") path me tha, aur naam baad me "EVA Advertising" hoga. Isliye listing ki ID wala link banaya (`https://www.google.com/maps?cid=15487058343497796928`); ye naam badalne par bhi wahi listing kholta hai. **Alternative:** `share.google` wala chhota link (ye bhi chalta, par kahan jaata hai ye dikhta nahi) ya naam wala lamba URL.
+- **Kahan laga:** `content.js` me `mapsLink` (Get directions / Open in Google Maps), `geo` (26.8946846, 75.7923341), `social.instagram`. Google ke business data me `geo`, `hasMap` aur `sameAs` (Instagram + Google listing). `main.js` inhe `content.js` se bharta hai.
+- **Contact ka map** ab address ki jagah exact pin par khulta hai. Map me listing ka naam jaan-boojh kar nahi dikhaya (coordinates se pin lagaya), kyunki listing ka naam abhi website ke naam se alag hai.
+- **Facebook (baad me aaya):** Aman ne link diya jiske naam me "Mohd Toqid Ali" hai. Puchne par bataya ki ye business ka hi Page hai, naam baad me "EVA Advertising" hoga. ID wala link lagaya (`https://www.facebook.com/profile.php?id=61590215854949`) taaki naam badalne par na toote; `rdid` / `share_url` wale tracking hisse hata diye. Facebook automated request block karta hai, isliye link khol kar check nahi ho paaya; Aman ek baar browser me khol kar dekh le.
+- **Screen par Instagram ka button nahi lagaya**; sirf Google ke data me hai. Aman chahe to Contact section me jod sakte hain.
+- **Naam ka farq (zaroori):** Google listing ka naam "LED Boards Jaipur" hai, website par "EVA Advertising". Link par asar nahi padta, lekin Google ke niyam me listing ka naam business ka asli naam hona chahiye (keyword wala naam suspend ho sakta hai), aur naam website se alag hone par Google dono ko jodne me kamzor padta hai. Client ko jaldi "EVA Advertising" kar lena chahiye.
+- **Result:** dono modes me links aur map sahi (Chrome); pin Sudarshanpura Main Rd par dikhta hai; koi page error nahi.
+
 ---
 
 ## Client se confirm karne wali cheezein (maine assume ki hain)
@@ -248,5 +260,5 @@ Aman ne on-page SEO maanga. Audit me mila: description 227 akshar (Google ~155 d
 9. **trending2 me dikhne wala aadmi:** use website par dikhne se koi aitraaz na ho (upar point 17).
 10. **7 representative images ka source:** kahan se aayi aur commercial use ki ijazat hai ya nahi (upar point 19). Client ki apni photos mil jaayein to sabse achha.
 11. **Customer reviews:** 6 Google reviews lage hain (upar point 23). Client confirm kare ki chhe ke chhe 5 star ke hain aur naam / shabd Google par jaise hain waise hi hain. Lambe, detail wale reviews chahiye to client apne customers se Google par likhwaye; website par unke shabd badhane nahi hain.
-12. **SEO ke liye client se chahiye:** Google Business Profile ka link, Instagram / Facebook ke links (hon to), aur Google Maps par dukaan ka exact pin. Milte hi Google ke business data me jod denge. Service area "poora Rajasthan" Aman ne bataya hai; client confirm kar de.
+12. **SEO:** Instagram, Google listing aur exact pin lag gaye (upar point 25). Facebook Page bhi lag gaya. Baaki: Facebook Page ka naam ("Mohd Toqid Ali") aur Google listing ka naam ("LED Boards Jaipur") dono "EVA Advertising" karna; service area "poora Rajasthan" (Aman ne bataya) client confirm kar de.
 13. **Do services ki nayi description** ("Steel Backlit LED Board", "LED Boards For Lobby") maine naye naam ke hisaab se likhi hai (upar point 24). Client padh kar approve kar de.

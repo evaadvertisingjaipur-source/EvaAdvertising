@@ -433,6 +433,12 @@
       var biz = (data['@graph'] || [data]).filter(function (n) { return n['@type'] === 'LocalBusiness'; })[0];
       if (!biz) return;
       if (phones.length) biz.telephone = phones.map(function (p) { return p.number; });
+      // map listing, exact pin and social profiles
+      if (B.mapsLink) biz.hasMap = B.mapsLink;
+      if (B.geo && B.geo.lat && B.geo.lng) biz.geo = { '@type': 'GeoCoordinates', latitude: B.geo.lat, longitude: B.geo.lng };
+      var same = Object.keys(B.social || {}).map(function (k) { return B.social[k]; }).concat(B.mapsLink || '')
+        .filter(function (u, i, all) { return u && all.indexOf(u) === i; });
+      if (same.length) biz.sameAs = same;
       var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
       var groups = {}, order = [];
       (B.hours || []).forEach(function (h, d) {
